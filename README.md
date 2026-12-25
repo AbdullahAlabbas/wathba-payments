@@ -2,7 +2,7 @@
 
 A payment provider sends events. This service saves each one once and can always tell the current state of a payment, even when events arrive twice, late or all at the same moment.
 
-**Live:** SERVICE_URL
+**Live:** https://payments-5t3dmdnuoa-ww.a.run.app
 
 Built with NestJS, Prisma and PostgreSQL. Runs on Google Cloud Run in Doha. The decisions behind it are in [NOTES.md](NOTES.md).
 
@@ -58,23 +58,23 @@ stateDiagram-v2
 
 ## The hard cases
 
-| What happens in real life             | What the service does                      | Test                                                          |
-| ------------------------------------- | ------------------------------------------ | ------------------------------------------------------------- |
-| The same event arrives twice          | Saves it once                              | `counts a duplicate refund once`                              |
-| 50 copies arrive together             | PostgreSQL accepts one                     | `counts the same refund once when 50 copies arrive together`  |
-| Events arrive in the wrong order      | Gives the same state for every order       | `gives the same state for every order of arrival`             |
-| A refund arrives before paid          | Counts it                                  | `counts a refund that arrives before the paid event`          |
-| Only a refund has arrived             | Shows `"amount": null` until it knows more | `shows a null amount when only a refund has arrived`          |
-| A failed event follows a paid one     | Stays paid                                 | `keeps paid when a failed event also exists`                  |
-| The provider adds a new event type    | Saves it and leaves the state alone        | `keeps the payment unchanged after an unknown event type`     |
-| An id is reused with other content    | Keeps the first and logs a warning         | `keeps the first event when an id is reused with different content` |
-| The database is down                  | Answers 500, never a false 200             | `never answers 200 when the event was not saved`              |
+| What happens in real life          | What the service does                      | Test                                                                |
+| ---------------------------------- | ------------------------------------------ | ------------------------------------------------------------------- |
+| The same event arrives twice       | Saves it once                              | `counts a duplicate refund once`                                    |
+| 50 copies arrive together          | PostgreSQL accepts one                     | `counts the same refund once when 50 copies arrive together`        |
+| Events arrive in the wrong order   | Gives the same state for every order       | `gives the same state for every order of arrival`                   |
+| A refund arrives before paid       | Counts it                                  | `counts a refund that arrives before the paid event`                |
+| Only a refund has arrived          | Shows `"amount": null` until it knows more | `shows a null amount when only a refund has arrived`                |
+| A failed event follows a paid one  | Stays paid                                 | `keeps paid when a failed event also exists`                        |
+| The provider adds a new event type | Saves it and leaves the state alone        | `keeps the payment unchanged after an unknown event type`           |
+| An id is reused with other content | Keeps the first and logs a warning         | `keeps the first event when an id is reused with different content` |
+| The database is down               | Answers 500, never a false 200             | `never answers 200 when the event was not saved`                    |
 
 The full list is in [docs/test-checklist.md](docs/test-checklist.md).
 
 ## Run it on a laptop
 
-You need Docker.
+You need Docker with Compose.
 
 ```sh
 cp .env.example .env
@@ -107,7 +107,7 @@ pnpm test
 Run the request tests against any running copy, including the live one:
 
 ```sh
-LIVE_URL=SERVICE_URL pnpm test:live
+LIVE_URL=https://payments-5t3dmdnuoa-ww.a.run.app pnpm test:live
 ```
 
 Or click through it in Postman. Import [postman/payments.postman_collection.json](postman/payments.postman_collection.json) and run the requests from top to bottom. The collection signs them for you. To test the live service, set `baseUrl` to its address.
