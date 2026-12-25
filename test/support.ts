@@ -1,5 +1,5 @@
 import 'reflect-metadata';
-import { createHmac } from 'node:crypto';
+import { createHmac, randomUUID } from 'node:crypto';
 import type { AddressInfo } from 'node:net';
 import { createApp } from '../src/app.js';
 
@@ -32,15 +32,19 @@ export async function startApp() {
   return { app, url, post, postRaw };
 }
 
-let sequence = 0;
-
 export function buildEvent(type: string, data: Record<string, unknown> = {}, rest = {}) {
-  sequence += 1;
   return {
-    id: `evt_${process.pid}_${sequence}`,
+    id: `evt_${randomUUID()}`,
     type,
     created_at: '2026-12-22T10:15:30.000Z',
     data: { payment_id: 'pay_1042', amount: 15075, currency: 'SAR', ...data },
     ...rest,
   };
+}
+
+export function permutations<T>(items: T[]): T[][] {
+  if (items.length <= 1) return [items];
+  return items.flatMap((item, index) =>
+    permutations(items.toSpliced(index, 1)).map((rest) => [item, ...rest]),
+  );
 }

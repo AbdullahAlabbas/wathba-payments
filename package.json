@@ -14,12 +14,15 @@
     "lint": "eslint . --max-warnings 0 && prettier --check .",
     "format": "prettier --write .",
     "typecheck": "tsc --noEmit",
-    "test": "node --import @swc-node/register/esm-register --test \"test/**/*.test.ts\""
+    "test": "node --env-file-if-exists=.env --import @swc-node/register/esm-register --test \"test/**/*.test.ts\"",
+    "migrate": "prisma migrate deploy",
+    "postinstall": "prisma generate"
   },
   "dependencies": {
     "@nestjs/common": "^11.2.15",
     "@nestjs/core": "^11.2.15",
     "@nestjs/platform-express": "^11.2.15",
+    "@prisma/client": "^6.19.3",
     "class-transformer": "^0.5.1",
     "class-validator": "^0.15.1",
     "reflect-metadata": "^0.2.2",
@@ -32,6 +35,7 @@
     "@types/node": "^22.20.8",
     "eslint": "^9.39.5",
     "prettier": "^3.10.3",
+    "prisma": "^6.19.3",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.77.0"
   }

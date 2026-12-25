@@ -1,0 +1,22 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model PaymentEvent {
+  id         String   @id
+  type       String
+  createdAt  DateTime @map("created_at") @db.Timestamptz(3)
+  paymentId  String?  @map("payment_id")
+  amount     BigInt?
+  currency   String?
+  body       String
+  receivedAt DateTime @default(now()) @map("received_at") @db.Timestamptz(3)
+
+  @@index([paymentId])
+  @@map("payment_events")
+}
