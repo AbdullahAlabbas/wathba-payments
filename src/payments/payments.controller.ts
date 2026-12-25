@@ -1,5 +1,5 @@
 import { Controller, Get, NotFoundException, Param } from '@nestjs/common';
-import { IDENTIFIER } from '../webhooks/event.dto.js';
+import { IDENTIFIER } from './payment-event.js';
 import { PaymentsService } from './payments.service.js';
 
 @Controller('payments')
