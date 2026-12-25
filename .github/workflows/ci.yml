@@ -64,6 +64,7 @@ jobs:
       - run: pnpm test:live
         env:
           LIVE_URL: http://localhost:3000
+      - run: npx --yes newman@6 run postman/payments.postman_collection.json
       - run: docker compose logs
         if: failure()
 
