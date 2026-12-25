@@ -16,7 +16,8 @@
     "typecheck": "tsc --noEmit",
     "test": "node --env-file-if-exists=.env --import @swc-node/register/esm-register --test \"test/**/*.test.ts\"",
     "migrate": "prisma migrate deploy",
-    "postinstall": "prisma generate"
+    "postinstall": "prisma generate",
+    "test:live": "node --import @swc-node/register/esm-register --test test/webhook.test.ts test/payments.test.ts"
   },
   "dependencies": {
     "@nestjs/common": "^11.2.15",
