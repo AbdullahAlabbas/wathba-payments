@@ -1,0 +1,493 @@
+{
+  "info": {
+    "name": "Wathba payments",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "One payment from start to end",
+      "item": [
+        {
+          "name": "1. Create a new payment",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('answers 200', () => {",
+                  "  pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Signature",
+                "value": "{{signature}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"{{eventId}}\",\n  \"type\": \"payment.created\",\n  \"created_at\": \"2026-12-22T10:15:30.000Z\",\n  \"data\": {\n    \"payment_id\": \"{{paymentId}}\",\n    \"amount\": 15075,\n    \"currency\": \"SAR\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/webhooks/payments"
+          }
+        },
+        {
+          "name": "2. Read it: created",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('is created with 0 refunded', () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  const payment = pm.response.json();",
+                  "  pm.expect(payment.status).to.eql('created');",
+                  "  pm.expect(payment.refunded_amount).to.eql(0);",
+                  "  pm.expect(payment.amount).to.eql(15075);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/payments/{{paymentId}}"
+          }
+        },
+        {
+          "name": "3. Pay it",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('answers 200', () => {",
+                  "  pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Signature",
+                "value": "{{signature}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"{{eventId}}\",\n  \"type\": \"payment.paid\",\n  \"created_at\": \"2026-12-22T10:15:30.000Z\",\n  \"data\": {\n    \"payment_id\": \"{{paymentId}}\",\n    \"amount\": 15075,\n    \"currency\": \"SAR\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/webhooks/payments"
+          }
+        },
+        {
+          "name": "4. Read it: paid",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('is paid with 0 refunded', () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  const payment = pm.response.json();",
+                  "  pm.expect(payment.status).to.eql('paid');",
+                  "  pm.expect(payment.refunded_amount).to.eql(0);",
+                  "  pm.expect(payment.amount).to.eql(15075);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/payments/{{paymentId}}"
+          }
+        },
+        {
+          "name": "5. Refund 50 SAR",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('answers 200', () => {",
+                  "  pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Signature",
+                "value": "{{signature}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"{{eventId}}\",\n  \"type\": \"payment.refunded\",\n  \"created_at\": \"2026-12-22T10:15:30.000Z\",\n  \"data\": {\n    \"payment_id\": \"{{paymentId}}\",\n    \"amount\": 5000,\n    \"currency\": \"SAR\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/webhooks/payments"
+          }
+        },
+        {
+          "name": "6. Send the same refund again",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('answers 200', () => {",
+                  "  pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Signature",
+                "value": "{{signature}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"{{eventId}}\",\n  \"type\": \"payment.refunded\",\n  \"created_at\": \"2026-12-22T10:15:30.000Z\",\n  \"data\": {\n    \"payment_id\": \"{{paymentId}}\",\n    \"amount\": 5000,\n    \"currency\": \"SAR\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/webhooks/payments"
+          }
+        },
+        {
+          "name": "7. Read it: refunded once",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('is partially_refunded with 5000 refunded', () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  const payment = pm.response.json();",
+                  "  pm.expect(payment.status).to.eql('partially_refunded');",
+                  "  pm.expect(payment.refunded_amount).to.eql(5000);",
+                  "  pm.expect(payment.amount).to.eql(15075);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/payments/{{paymentId}}"
+          }
+        },
+        {
+          "name": "8. Refund the other 100.75 SAR",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('answers 200', () => {",
+                  "  pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Signature",
+                "value": "{{signature}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"{{eventId}}\",\n  \"type\": \"payment.refunded\",\n  \"created_at\": \"2026-12-22T10:15:30.000Z\",\n  \"data\": {\n    \"payment_id\": \"{{paymentId}}\",\n    \"amount\": 10075,\n    \"currency\": \"SAR\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/webhooks/payments"
+          }
+        },
+        {
+          "name": "9. Read it: refunded",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('is refunded with 15075 refunded', () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  const payment = pm.response.json();",
+                  "  pm.expect(payment.status).to.eql('refunded');",
+                  "  pm.expect(payment.refunded_amount).to.eql(15075);",
+                  "  pm.expect(payment.amount).to.eql(15075);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/payments/{{paymentId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Requests that go wrong",
+      "item": [
+        {
+          "name": "Wrong signature",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('answers 401', () => {",
+                  "  pm.response.to.have.status(401);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Signature",
+                "value": "0000000000000000000000000000000000000000000000000000000000000000"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"{{eventId}}\",\n  \"type\": \"payment.paid\",\n  \"created_at\": \"2026-12-22T10:15:30.000Z\",\n  \"data\": {\n    \"payment_id\": \"{{paymentId}}\",\n    \"amount\": 15075,\n    \"currency\": \"SAR\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/webhooks/payments"
+          }
+        },
+        {
+          "name": "Missing amount",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('answers 400', () => {",
+                  "  pm.response.to.have.status(400);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Signature",
+                "value": "{{signature}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"{{eventId}}\",\n  \"type\": \"payment.paid\",\n  \"created_at\": \"2026-12-22T10:15:30.000Z\",\n  \"data\": {\n    \"payment_id\": \"{{paymentId}}\",\n    \"currency\": \"SAR\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/webhooks/payments"
+          }
+        },
+        {
+          "name": "Unknown event type",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('answers 200', () => {",
+                  "  pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Signature",
+                "value": "{{signature}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"{{eventId}}\",\n  \"type\": \"payment.disputed\",\n  \"created_at\": \"2026-12-22T10:15:30.000Z\",\n  \"data\": {\n    \"payment_id\": \"{{paymentId}}\",\n    \"amount\": 15075,\n    \"currency\": \"SAR\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/webhooks/payments"
+          }
+        },
+        {
+          "name": "Unknown payment",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('answers 404', () => {",
+                  "  pm.response.to.have.status(404);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/payments/pay_unknown"
+          }
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "const CryptoJS = require('crypto-js');",
+          "const name = pm.info.requestName;",
+          "const vars = pm.collectionVariables;",
+          "if (name.includes('new payment')) vars.set('paymentId', `pay_${Date.now()}`);",
+          "if (!name.includes('same refund')) vars.set('eventId', `evt_${pm.variables.replaceIn('{{$guid}}')}`);",
+          "if (pm.request.method === 'POST') {",
+          "  const body = pm.variables.replaceIn(pm.request.body.raw);",
+          "  const signature = CryptoJS.HmacSHA256(body, pm.variables.get('webhookSecret')).toString();",
+          "  vars.set('signature', signature);",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "webhookSecret",
+      "value": "whsec_wathba_task"
+    },
+    {
+      "key": "paymentId",
+      "value": ""
+    },
+    {
+      "key": "eventId",
+      "value": ""
+    },
+    {
+      "key": "signature",
+      "value": ""
+    }
+  ]
+}
