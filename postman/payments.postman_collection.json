@@ -454,14 +454,14 @@
       "script": {
         "type": "text/javascript",
         "exec": [
-          "const CryptoJS = require('crypto-js');",
+          "const { HmacSHA256 } = require('crypto-js');",
           "const name = pm.info.requestName;",
           "const vars = pm.collectionVariables;",
           "if (name.includes('new payment')) vars.set('paymentId', `pay_${Date.now()}`);",
           "if (!name.includes('same refund')) vars.set('eventId', `evt_${pm.variables.replaceIn('{{$guid}}')}`);",
           "if (pm.request.method === 'POST') {",
           "  const body = pm.variables.replaceIn(pm.request.body.raw);",
-          "  const signature = CryptoJS.HmacSHA256(body, pm.variables.get('webhookSecret')).toString();",
+          "  const signature = HmacSHA256(body, pm.variables.get('webhookSecret')).toString();",
           "  vars.set('signature', signature);",
           "}"
         ]
