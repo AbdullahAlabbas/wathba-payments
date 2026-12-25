@@ -1,18 +1,18 @@
 import assert from 'node:assert/strict';
 import { after, before, describe, it } from 'node:test';
-import { buildEvent, sign, startApp } from './support.js';
+import { buildEvent, connect, sign } from './support.js';
 
 const EXAMPLE_BODY =
   '{"id":"evt_0001","type":"payment.created","created_at":"2026-12-22T10:15:30.000Z","data":{"payment_id":"pay_1042","amount":15075,"currency":"SAR"}}';
 const EXAMPLE_SIGNATURE = '0142d8b8810ca47918050fe4f98fcac7c5bf19ba7722431408350aa0f80f19c2';
 
-let server: Awaited<ReturnType<typeof startApp>>;
+let server: Awaited<ReturnType<typeof connect>>;
 
 before(async () => {
-  server = await startApp();
+  server = await connect();
 });
 
-after(() => server.app.close());
+after(() => server.close());
 
 describe('signature', () => {
   it('accepts the signed example from the task', async () => {

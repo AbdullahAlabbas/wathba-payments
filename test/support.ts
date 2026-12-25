@@ -12,8 +12,15 @@ export async function startApp() {
   const app = await createApp();
   await app.listen(0);
   const { port } = app.getHttpServer().address() as AddressInfo;
-  const url = `http://127.0.0.1:${port}`;
+  return { ...createClient(`http://127.0.0.1:${port}`), close: () => app.close() };
+}
 
+export async function connect() {
+  const liveUrl = process.env.LIVE_URL;
+  return liveUrl ? { ...createClient(liveUrl), close: async () => {} } : startApp();
+}
+
+function createClient(url: string) {
   const postRaw = (body: string, signature?: string) =>
     fetch(`${url}/webhooks/payments`, {
       method: 'POST',
@@ -29,7 +36,9 @@ export async function startApp() {
     return postRaw(body, sign(body));
   };
 
-  return { app, url, post, postRaw };
+  const get = (paymentId: string) => fetch(`${url}/payments/${paymentId}`);
+
+  return { post, postRaw, get };
 }
 
 export function buildEvent(type: string, data: Record<string, unknown> = {}, rest = {}) {

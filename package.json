@@ -16,7 +16,8 @@
     "typecheck": "tsc --noEmit",
     "test": "node --env-file-if-exists=.env --import @swc-node/register/esm-register --test \"test/**/*.test.ts\"",
     "migrate": "prisma migrate deploy",
-    "postinstall": "prisma generate"
+    "postinstall": "prisma generate",
+    "test:live": "node --import @swc-node/register/esm-register --test test/webhook.test.ts test/payments.test.ts"
   },
   "dependencies": {
     "@nestjs/common": "^11.2.15",
@@ -25,6 +26,7 @@
     "@prisma/client": "^6.19.3",
     "class-transformer": "^0.5.1",
     "class-validator": "^0.15.1",
+    "prisma": "^6.19.3",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.2"
   },
@@ -35,7 +37,6 @@
     "@types/node": "^22.20.8",
     "eslint": "^9.39.5",
     "prettier": "^3.10.3",
-    "prisma": "^6.19.3",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.77.0"
   }

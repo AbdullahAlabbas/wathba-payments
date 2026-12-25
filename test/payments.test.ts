@@ -1,20 +1,20 @@
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { after, before, beforeEach, describe, it } from 'node:test';
-import { buildEvent, permutations, startApp } from './support.js';
+import { buildEvent, connect, permutations, startApp } from './support.js';
 
-let server: Awaited<ReturnType<typeof startApp>>;
+let server: Awaited<ReturnType<typeof connect>>;
 let paymentId: string;
 
 before(async () => {
-  server = await startApp();
+  server = await connect();
 });
 
 beforeEach(() => {
   paymentId = `pay_${randomUUID()}`;
 });
 
-after(() => server.app.close());
+after(() => server.close());
 
 const event = (type: string, amount = 15075) => buildEvent(type, { payment_id: paymentId, amount });
 
@@ -23,7 +23,7 @@ async function send(...events: unknown[]) {
 }
 
 async function expectPayment(status: string, refunded_amount = 0, amount: number | null = 15075) {
-  const response = await fetch(`${server.url}/payments/${paymentId}`);
+  const response = await server.get(paymentId);
   assert.equal(response.status, 200);
   assert.deepEqual(await response.json(), {
     payment_id: paymentId,
@@ -65,7 +65,7 @@ describe('payment state', () => {
 
   it('returns 404 for an unknown payment', async () => {
     for (const id of [paymentId, '%00', 'p'.repeat(300)]) {
-      assert.equal((await fetch(`${server.url}/payments/${id}`)).status, 404, id);
+      assert.equal((await server.get(id)).status, 404, id);
     }
   });
 
@@ -146,7 +146,7 @@ describe('real-life delivery', () => {
     const broken = await startApp();
     process.env.DATABASE_URL = databaseUrl;
     const response = await broken.post(event('payment.paid'));
-    await broken.app.close();
+    await broken.close();
     assert.equal(response.status, 500);
   });
 });
