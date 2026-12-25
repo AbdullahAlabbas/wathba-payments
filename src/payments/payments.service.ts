@@ -1,7 +1,7 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { PrismaService } from '../database/prisma.service.js';
 import type { ReceivedEvent } from '../webhooks/parse-event.pipe.js';
-import { derivePaymentState, PAYMENT_EVENT_TYPES, type PaymentEventType } from './payment-state.js';
+import { derivePaymentState, type PaymentEventType } from './payment-state.js';
 
 @Injectable()
 export class PaymentsService {
@@ -18,9 +18,7 @@ export class PaymentsService {
   }
 
   async findState(paymentId: string) {
-    const rows = await this.prisma.paymentEvent.findMany({
-      where: { paymentId, type: { in: [...PAYMENT_EVENT_TYPES] } },
-    });
+    const rows = await this.prisma.paymentEvent.findMany({ where: { paymentId } });
     return derivePaymentState(
       paymentId,
       rows.map(({ id, type, amount, currency, createdAt }) => ({
