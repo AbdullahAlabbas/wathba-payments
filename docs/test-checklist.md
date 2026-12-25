@@ -15,7 +15,8 @@
 - rejects a missing field with 400
 - rejects an amount that is not a positive whole number with 400
 - rejects an invalid date with 400
-- accepts an unknown event type without changing the payment
+- rejects an identifier the database cannot store with 400
+- accepts an unknown event type
 - accepts extra fields
 
 ## Payment state
@@ -29,6 +30,7 @@
 
 ## Real-life delivery
 
+- keeps the payment unchanged after an unknown event type
 - counts a duplicate refund once
 - counts the same refund once when 50 copies arrive together
 - counts different refunds that arrive together
