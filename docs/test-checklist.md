@@ -27,6 +27,7 @@
 - shows a partial refund
 - shows a full refund made in several parts
 - returns 404 for an unknown payment
+- stores amounts above the 32-bit limit
 
 ## Real-life delivery
 
@@ -40,3 +41,11 @@
 - shows a null amount when only a refund has arrived
 - keeps paid when a failed event also exists
 - never answers 200 when the event was not saved
+
+## Payment rules
+
+- has no state without events
+- follows created, paid and failed
+- is refunded only once the refunds add up to the amount
+- reports refunds above the amount as they happened
+- gives the same state for every order of six events
