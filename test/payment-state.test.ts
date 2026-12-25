@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { derivePaymentState, type PaymentEvent } from '../src/payments/payment-state.js';
+import type { PaymentEvent } from '../src/payments/payment-event.js';
+import { derivePaymentState } from '../src/payments/payment-state.js';
 import { permutations } from './support.js';
 
 let sequence = 0;

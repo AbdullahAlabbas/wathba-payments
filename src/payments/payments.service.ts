@@ -1,7 +1,7 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { PrismaService } from '../database/prisma.service.js';
-import type { ReceivedEvent } from '../webhooks/parse-event.pipe.js';
-import { derivePaymentState, type PaymentEventType } from './payment-state.js';
+import type { PaymentEventType, ReceivedEvent } from './payment-event.js';
+import { derivePaymentState } from './payment-state.js';
 
 @Injectable()
 export class PaymentsService {

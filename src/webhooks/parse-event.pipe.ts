@@ -1,16 +1,8 @@
 import { BadRequestException, Injectable, type PipeTransform } from '@nestjs/common';
 import { type ClassConstructor, plainToInstance } from 'class-transformer';
 import { validateSync } from 'class-validator';
-import { PAYMENT_EVENT_TYPES } from '../payments/payment-state.js';
+import { PAYMENT_EVENT_TYPES, type ReceivedEvent } from '../payments/payment-event.js';
 import { EventDto, PaymentDataDto } from './event.dto.js';
-
-export interface ReceivedEvent {
-  id: string;
-  type: string;
-  createdAt: Date;
-  body: string;
-  payment?: { paymentId: string; amount: number; currency: string };
-}
 
 @Injectable()
 export class ParseEventPipe implements PipeTransform<unknown, ReceivedEvent> {
