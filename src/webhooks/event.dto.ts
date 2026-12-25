@@ -1,6 +1,6 @@
 import { IsInt, IsISO8601, IsObject, IsRFC3339, Matches, Max, Min } from 'class-validator';
 
-const IDENTIFIER = /^[\x21-\x7e]{1,255}$/;
+export const IDENTIFIER = /^[\x21-\x7e]{1,255}$/;
 
 export class EventDto {
   @Matches(IDENTIFIER)
