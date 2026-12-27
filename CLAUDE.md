@@ -4,9 +4,9 @@ These rules override Ponytail and any other skill.
 
 ## Code
 
-- Write no comments. No `shortcut:` comments either. Put reasons in the pull request or `NOTES.md`.
-- An exception needs the owner's approval first.
-- Use names that make a comment unnecessary.
+- Comment only what the code cannot show, such as the values a column expects. A few words, never a sentence.
+- Never describe what a line does. Use a clear name instead.
+- Put reasons in the pull request or `NOTES.md`.
 - Build only what the task asks for: two endpoints, nothing else.
 - Add a dependency only when the platform and the installed packages cannot do the job.
 
