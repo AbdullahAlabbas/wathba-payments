@@ -2,7 +2,7 @@
 
 A payment provider sends events. This service saves each one once and can always tell the current state of a payment, even when events arrive twice, late or all at the same moment.
 
-**Live:** https://payments-5t3dmdnuoa-ww.a.run.app
+**Live:** https://payments-5t3dmdnuoa-ww.a.run.app/payments/pay_1042 (the example payment from the task)
 
 Built with NestJS, Prisma and PostgreSQL. Runs on Google Cloud Run in Doha. The decisions behind it are in [NOTES.md](NOTES.md).
 
@@ -14,7 +14,7 @@ flowchart LR
   Client[Anyone asking] -- "GET /payments/{id}" --> Run
   subgraph Doha["Google Cloud, Doha"]
     Run[Cloud Run<br>1 to 3 instances] --> SQL[(Cloud SQL<br>PostgreSQL)]
-    Secrets[Secret Manager] --> Run
+    Run -- "reads secrets at startup" --> Secrets[Secret Manager]
   end
 ```
 
