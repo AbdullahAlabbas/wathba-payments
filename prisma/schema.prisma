@@ -9,7 +9,7 @@ datasource db {
 
 model PaymentEvent {
   id         String   @id
-  type       String
+  type       String // payment.created | payment.paid | payment.failed | payment.refunded
   createdAt  DateTime @map("created_at") @db.Timestamptz(3)
   paymentId  String?  @map("payment_id")
   amount     BigInt?
